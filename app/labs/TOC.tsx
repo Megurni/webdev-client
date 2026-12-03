@@ -10,6 +10,7 @@ const LINKS = [
   { label: "Lab 3", href: "/labs/lab3" },
   { label: "Lab 4", href: "/labs/lab4" },
   { label: "Lab 5", href: "/labs/lab5" },
+  { label: "Lab 6", href: "/labs/lab6" },
   { label: "Kambaz", href: "/", id: "wd-kambaz-link" },
   { label: "Book Ch3", href: "https://kambaz.dev/book/ch3" },
   { label: "Book Ch5", href: "https://kambaz.dev/2026/fall/webdev/book/ch5" },

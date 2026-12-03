@@ -63,3 +63,6 @@ export const deleteAssignment = async (assignmentId: string) => {
   const { data } = await axios.delete(`${ASSIGNMENTS_API}/${assignmentId}`);
   return data;
 };
+
+export const findUsersForCourse = async (courseId: string) =>
+  (await axios.get(`${COURSES_API}/${encodeURIComponent(courseId)}/users`)).data;

@@ -1,5 +1,6 @@
 "use client";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import * as client from "./client";
 import usersJson from "../database/users.json";
 export type User = (typeof usersJson)[number];
 export const emptyUser: User = {
@@ -25,6 +26,11 @@ type AccountContextValue = {
 const AccountContext = createContext<AccountContextValue | null>(null);
 export function AccountProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  useEffect(() => {
+    let active = true;
+    client.profile().then(user => {if (active) setCurrentUser(user);}).catch(() => {});
+    return () => {active = false;};
+  }, []);
   const [users, setUsers] = useState<User[]>(usersJson);
   const addUser = (user: User) => setUsers((rows) => [...rows, user]);
   return (
