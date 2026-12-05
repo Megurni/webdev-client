@@ -214,19 +214,6 @@ function Editor({
             className={fieldClass}
           />
         </div>
-        <div className="mb-4">
-          <label htmlFor="wd-ai-editor-notes" className={labelClass}>
-            Sample notes
-          </label>
-          <textarea
-            id="wd-ai-editor-notes"
-            value={assignment.notes ?? ""}
-            onChange={(e) =>
-              setAssignment({ ...assignment, notes: e.target.value })
-            }
-            className={fieldClass}
-          />
-        </div>
       </fieldset>
       <div className="flex justify-end gap-2">
         <Link

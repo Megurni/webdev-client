@@ -23,7 +23,6 @@ export default function CourseNavigation({ cid }: { cid: string }) {
         const active = pathname === href || pathname.startsWith(href + "/");
         return <Link key={id} href={href} id={id} className={active ? "list-group-item active border-0" : "list-group-item border-0 text-red-600"}>{label}</Link>;
       })}
-      <Link href={`/courses/${cid}/home`} id="wd-course-ai-link" className="list-group-item border-0 text-red-600">Sample</Link>
     </div>
   );
 }

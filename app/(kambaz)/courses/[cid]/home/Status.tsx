@@ -1,4 +1,4 @@
-import { FaCheckCircle, FaFileImport, FaHome, FaBullhorn, FaChartBar, FaBell, FaRegStar } from "react-icons/fa";
+import { FaCheckCircle, FaFileImport, FaHome, FaBullhorn, FaChartBar, FaBell } from "react-icons/fa";
 import { MdDoNotDisturbAlt } from "react-icons/md";
 
 const actionClass = "mb-1 flex w-full items-center rounded border border-neutral-300 bg-white px-3 py-2 text-left text-sm";
@@ -19,7 +19,6 @@ export default function CourseStatus() {
       <button type="button" className={actionClass}><FaChartBar className="me-2" />New Analytics</button>
       <button type="button" className={actionClass}><FaBell className="me-2" />View Course Notifications</button>
       <button type="button" className={actionClass}>Course Checklist</button>
-      <button id="wd-ai-status" type="button" className={actionClass}><FaRegStar className="me-2" />Sample action</button>
     </div>
   );
 }

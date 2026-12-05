@@ -53,14 +53,6 @@ export default function Signin() {
             setCredentials({ ...credentials, password: e.target.value })
           }
         />
-        <label htmlFor="wd-ai-signin-note" className="mb-1 block">
-          Sample note
-        </label>
-        <input
-          id="wd-ai-signin-note"
-          placeholder="sample note"
-          className="mb-2 w-full rounded border px-3 py-2"
-        />
         <button
           id="wd-signin-btn"
           type="submit"
