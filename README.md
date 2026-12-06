@@ -1,6 +1,4 @@
-# Kambaz Quizzes — CS4550 Final Project
-
-Linhao Jin · Section 01 · Fall 2026
+# Kambaz Quizzes
 
 [Live Project](https://webdev-client-git-project-quizzes-linhaojin337845818-5635.vercel.app) · [Live API](https://kambaz-quizzes-project-nq7z.onrender.com) · [User Guide](https://webdev-client-git-project-quizzes-linhaojin337845818-5635.vercel.app/project-guide)
 

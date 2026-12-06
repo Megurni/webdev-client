@@ -1,9 +1,5 @@
 # Kambaz Quizzes Final Project
 
-Linhao Jin · CS4550 Section 01 · Fall 2026
-
-[Teacher requirements](https://kambaz.dev/2026/fall/webdev/project/quizzes) · [Rubric](https://kambaz.dev/2026/fall/webdev/project/checklist)
-
 ## Implemented
 
 - Student/Faculty signup, signin, profile and independent persistent sessions.
@@ -14,7 +10,7 @@ Linhao Jin · CS4550 Section 01 · Fall 2026
 - Faculty preview and grading without storing a student attempt.
 - Student attempts with server-side grading, access codes, availability, deadlines, shuffling, single-question navigation, locked answers and attempt limits.
 - Active attempt/answers restored after refresh; last submitted result with score, timestamps and correct/incorrect feedback. Correct-answer visibility follows quiz settings. Separate records per student.
-- Public landing page with author, section, repository links and an online user/design guide at `/project-guide`.
+- Public landing page with repository links and an online user/design guide at `/project-guide`.
 
 ## Local development
 
@@ -45,6 +41,6 @@ Express refreshes the signed-in user from MongoDB before authorization. Faculty 
 
 Project collections use `project_` prefixes, including sessions, to keep homework records isolated. Passwords use salted scrypt hashes. The deployment must use a distinct API service and frontend branch from HW6.
 
-Dates are interpreted in the user's local timezone when entered. "Closed" uses Until, resolving the wording inconsistency in the requirements' availability paragraph. Due is displayed independently of availability. The camera setting requests local video presence only: no recording or upload, and no claim of proctoring. Save Answer/Next persists progress; unsaved typing can be lost on refresh. Only the latest submitted result is kept and shown, as required.
+Dates are interpreted in the user's local timezone when entered. "Closed" uses Until. Due is displayed independently of availability. The camera setting requests local video presence only: no recording or upload, and no claim of proctoring. Save Answer/Next persists progress; unsaved typing can be lost on refresh. Only the latest submitted result is kept and shown.
 
 The optional quiz-copy and AI integration features are omitted.
