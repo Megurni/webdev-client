@@ -14,11 +14,12 @@ export default function CoursesLayout({ children }: { children: ReactNode }) {
   const [showCourseNavigation, setShowCourseNavigation] = useState(true);
   const course = useCoursesStore((s) => s.courses.find((c) => c._id === cid));
   const enrollments = useEnrollmentsStore((s) => s.enrollments);
-  const { currentUser } = useAccountContext();
+  const { currentUser, loading } = useAccountContext();
   const setCourses = useCoursesStore((s) => s.setCourses);
   const setEnrollments = useEnrollmentsStore((s) => s.setEnrollments);
   const [pending, setPending] = useState(true);
   useEffect(() => {
+    if (loading || !currentUser) return;
     const load = async () => {
       try {
         setCourses(await client.fetchAllCourses());
@@ -26,8 +27,9 @@ export default function CoursesLayout({ children }: { children: ReactNode }) {
       } finally { setPending(false); }
     };
     void load();
-  }, [currentUser, cid, setCourses, setEnrollments]);
-  if (pending) return null;
+  }, [currentUser, loading, cid, setCourses, setEnrollments]);
+  if (!loading && !currentUser) redirect("/account/signin");
+  if (loading || pending) return null;
   if (!course) notFound();
   if (
     currentUser &&

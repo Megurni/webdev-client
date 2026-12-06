@@ -37,6 +37,7 @@ export default function QuizEditor() {
     <h1 className="my-5 text-2xl font-semibold">Edit Quiz</h1>
     {error && <p role="alert" className="mb-4 rounded border border-red-300 p-3 text-red-700">{error}</p>}
     {!quiz && !error && <p role="status">Loading quiz…</p>}
+    <nav className="mb-5 flex gap-4 border-b pb-3" aria-label="Quiz editor tabs"><span className="font-bold text-red-700">Details</span><Link href={`/courses/${cid}/quizzes/${qid}/edit/questions`}>Questions</Link></nav>
     {quiz && <form onSubmit={e => { e.preventDefault(); void save(false); }}>
       <fieldset disabled={saving} className="space-y-5 disabled:opacity-60">
         <label className="block font-medium">Title<input required value={quiz.title} onChange={e => set("title", e.target.value)} className={field} /></label>

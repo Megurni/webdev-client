@@ -13,7 +13,7 @@ export default function Assignments() {
   const [search, setSearch] = useState("");
   const { currentUser } = useAccountContext();
   const canEdit =
-    !currentUser || ["FACULTY", "ADMIN"].includes(currentUser.role);
+    !!currentUser && ["FACULTY", "ADMIN"].includes(currentUser.role);
   useEffect(() => { client.findAssignmentsForCourse(cid).then(setAssignments); }, [cid, setAssignments]);
   return (
     <div id="wd-assignments">

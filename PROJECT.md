@@ -1,38 +1,50 @@
-# Kambaz Quizzes — implementation progress
+# Kambaz Quizzes Final Project
 
-Project option: [Kambaz Quizzes](https://kambaz.dev/2026/fall/webdev/project/quizzes).
-Selected after comparing Quizzes, Pazza, and Open-Ended Web Application: Quizzes reuses the existing account, enrollment, course, and MongoDB infrastructure and does not require a third-party API.
+Linhao Jin · CS4550 Section 01 · Fall 2026
 
-Development branch in both repositories: `codex/project-quizzes`, based on the submitted `ch6` commits. This branch has not been deployed or submitted as the final project. The submitted HW6 branch and deployments remain unchanged.
+[Teacher requirements](https://kambaz.dev/2026/fall/webdev/project/quizzes) · [Rubric](https://kambaz.dev/2026/fall/webdev/project/checklist)
 
-## Implemented first milestone
+## Implemented
 
-- Course-specific quiz list, initially empty, with the required + Quiz action.
-- Creation of an unpublished "Unnamed Quiz" followed by navigation to its editor.
-- Context menu with Edit, Delete, Publish/Unpublish, and sorting by name/due/available date.
-- Publication icon toggle; availability, due date, points, and question count summaries.
-- Quiz details screen with the required settings and an Edit link for faculty.
-- Details form with title, basic rich-text description formatting, quiz type, assignment group, all boolean settings, time limit, attempts, access code, and dates.
-- Save returns to details; Save and Publish returns to the list; Cancel discards edits.
-- Persistent MongoDB quizzes through Express routes and a centralized HTTP client.
-- Server-side session, course-membership, and faculty/admin checks on quiz endpoints. Unpublished quizzes and access codes are hidden from students.
+- Student/Faculty signup, signin, profile and independent persistent sessions.
+- Faculty-created courses and student enrollment, with role-specific dashboard and content permissions enforced by Express.
+- Per-course quiz CRUD, unpublished default, publication toggles, three-dot menu, sorting, dates and last student score.
+- Quiz details and Details/Questions editor tabs with all required settings and rich text.
+- Multiple choice with dynamic choices, true/false, fill-in-the-blank with dynamic accepted answers. Question cancellation, quiz cancellation and computed totals.
+- Faculty preview and grading without storing a student attempt.
+- Student attempts with server-side grading, access codes, availability, deadlines, shuffling, single-question navigation, locked answers and attempt limits.
+- Active attempt/answers restored after refresh; last submitted result with score, timestamps and correct/incorrect feedback. Correct-answer visibility follows quiz settings. Separate records per student.
+- Public landing page with author, section, repository links and an online user/design guide at `/project-guide`.
 
-Points and question count are currently zero because questions are not implemented yet. These totals cannot be supplied by a client. The availability label uses the until date for "Closed"; the requirements' wording also says "Available" between available and until dates.
+## Local development
 
-## Remaining required milestones
+Use Node.js and a local MongoDB server. Start the sibling server with `DATABASE_CONNECTION_STRING=mongodb://127.0.0.1:27017/kambaz_project`, `CLIENT_URL=http://localhost:3000`, and `SESSION_SECRET` set. Run `npm ci` and `npm start` in the server. Set `NEXT_PUBLIC_HTTP_SERVER=http://localhost:4000` in this client, then run `npm ci` and `npm run dev`.
 
-- Questions tab, question persistence and editing for multiple choice, true/false, and fill-in-the-blank; computed points/count.
-- Faculty preview, student start/take/submit workflow, server-side grading, answer feedback and last-attempt results.
-- Attempt limits, timing, access-code verification, answer shuffling, date restrictions, one-question navigation and locking during quiz taking; correct-answer visibility rules.
-- Complete project role/enrollment review across the existing account and course APIs, including role selection at signup and faculty-created-course visibility. The new quiz endpoints enforce permissions, but inherited HW6 APIs still need this project-wide review.
-- Team/course/repository landing information, design and user document, project README, final deployments and submission.
+Create a Faculty account and a Student account using Sign up. No credentials are committed. The faculty creates a course; the student finds it in Dashboard → Enrollments. New accounts and course quizzes are initially empty.
 
-## Verification of this milestone
+## Verification
 
-- Client TypeScript and ESLint (quiet mode): passed.
-- Client production `npm run build`: passed, including all three quiz routes.
-- Server `npm run typecheck`: passed.
-- Server `npx tsx scripts/verify-quizzes.ts`: passed against a unique local disposable MongoDB database. Covers defaults, session and role checks, course isolation, invalid fields, publication privacy, access-code privacy, CRUD and persistence across process restart. The database is removed afterward.
-- Browser against a separate local database: empty list → create → edit title/description/attempts → save → reload → publish → unpublish → cancel unsaved edit. Passed; temporary database and preview servers were cleaned up.
+- `npx tsc --noEmit`, `npm run lint -- --quiet`, and production build.
+- Server `npm run typecheck` and `npm run verify`. Integration verification creates a unique disposable local MongoDB database and cleans it afterward; it never uses the production connection string.
+- Full browser flow: faculty signup → course → quiz settings → all three question types → save → preview (9/12 with a deliberate wrong answer) → publish; student signup → enroll → answer → save/reload → submit (12/12) → retake → final result (0/12) → refresh → no attempts remaining.
 
-To develop locally, run the sibling server with a dedicated `DATABASE_CONNECTION_STRING` and configure this client's `NEXT_PUBLIC_HTTP_SERVER` to that local server. Do not point local Project verification at the submitted HW6 Atlas database.
+## Design
+
+```mermaid
+erDiagram
+  USER ||--o{ COURSE : creates
+  USER ||--o{ ENROLLMENT : joins
+  COURSE ||--o{ ENROLLMENT : has
+  COURSE ||--o{ QUIZ : contains
+  QUIZ ||--o{ QUESTION : embeds
+  USER ||--o{ ATTEMPT_STATE : owns
+  QUIZ ||--o{ ATTEMPT_STATE : receives
+```
+
+Express refreshes the signed-in user from MongoDB before authorization. Faculty can edit their own courses. Quizzes embed questions; attempts snapshot questions and preserve the final score if faculty later edit the quiz. A unique user/quiz state and revision-based compare-and-set updates protect simultaneous tabs. A new attempt consumes a slot once; resuming it does not consume another. The server expires attempts and grades the saved answers. Student responses never contain the grading key until correct-answer visibility allows it after submission.
+
+Project collections use `project_` prefixes, including sessions, to keep homework records isolated. Passwords use salted scrypt hashes. The deployment must use a distinct API service and frontend branch from HW6.
+
+Dates are interpreted in the user's local timezone when entered. "Closed" uses Until, resolving the wording inconsistency in the requirements' availability paragraph. Due is displayed independently of availability. The camera setting requests local video presence only: no recording or upload, and no claim of proctoring. Save Answer/Next persists progress; unsaved typing can be lost on refresh. Only the latest submitted result is kept and shown, as required.
+
+The optional quiz-copy and AI integration features are omitted.

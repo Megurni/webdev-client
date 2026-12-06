@@ -5,9 +5,12 @@ import Lesson from "./Lesson";
 import Module from "./Module";
 import ModuleEditor from "./ModuleEditor";
 import ModuleControlButtons from "./ModuleControlButtons";
+import { useAccountContext } from "../../../account/AccountContext";
 import { useModulesStore } from "../../../store/modulesStore";
 export default function ModuleList({ cid }: { cid: string }) {
   const { modules, setModules, updateModule } = useModulesStore();
+  const { currentUser } = useAccountContext();
+  const canEdit = ["FACULTY", "ADMIN"].includes(currentUser?.role ?? "");
   const [collapsed, setCollapsed] = useState(false);
   useEffect(() => { client.findModulesForCourse(cid).then(setModules); }, [cid, setModules]);
   const onUpdateModule = async (module: (typeof modules)[number]) => updateModule(await client.updateModule(module));
@@ -23,26 +26,24 @@ export default function ModuleList({ cid }: { cid: string }) {
         >
           {collapsed ? "Expand All" : "Collapse All"}
         </button>
-        <button className="rounded border px-3 py-2 text-sm">
-          View Progress
-        </button>
-        <select
+
+        {canEdit && <select
           aria-label="Publish modules"
           defaultValue="publish-all"
           className="rounded border px-3 py-2 text-sm"
         >
           <option value="publish-all">Publish All</option>
-        </select>
-        <ModuleEditor cid={cid} />
+        </select>}
+        {canEdit && <ModuleEditor cid={cid} />}
       </div>
       <ul id="wd-modules" className="m-0 list-none p-0">
         {modules
           .map((module) => (
             <Module
               key={module._id}
-              controls={<ModuleControlButtons moduleId={module._id} />}
+              controls={canEdit ? <ModuleControlButtons moduleId={module._id} /> : null}
               title={
-                module.editing ? (
+                canEdit && module.editing ? (
                   <input
                     aria-label="Module title"
                     autoFocus

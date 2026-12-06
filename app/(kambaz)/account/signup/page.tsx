@@ -8,6 +8,7 @@ import { emptyUser, useAccountContext } from "../AccountContext";
 export default function Signup() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [role, setRole] = useState("STUDENT");
   const [verify, setVerify] = useState("");
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
@@ -16,7 +17,7 @@ export default function Signup() {
     if (!username || !password) return;
     if (password !== verify) { setError("Passwords do not match"); return; }
     try {
-      const user = await client.signup({ ...emptyUser, username, password });
+      const user = await client.signup({ ...emptyUser, username, password, role });
       setCurrentUser(user);
       router.push("/account/profile");
     } catch (error) { setError(axios.isAxiosError(error) ? error.response?.data?.message || error.message : "Unable to sign up"); }
@@ -57,6 +58,7 @@ export default function Signup() {
           value={verify}
           onChange={(e) => setVerify(e.target.value)}
         />
+        <label className="mb-3 block">Role<select aria-label="Role" value={role} onChange={e => setRole(e.target.value)} className="mt-1 w-full rounded border p-2"><option value="STUDENT">Student</option><option value="FACULTY">Faculty</option></select></label>
         <button
           id="wd-signup-btn"
           className="mb-2 block w-full rounded bg-blue-600 px-3 py-2 text-white"

@@ -23,6 +23,7 @@ export default function QuizDetails() {
     {error && <p role="alert" className="my-4 text-red-700">{error}</p>}
     {!quiz && !error && <p role="status">Loading quiz…</p>}
     {quiz && <>
+      <div className="my-4 flex flex-wrap gap-3">{faculty ? <Link className="rounded border px-4 py-2" href={`/courses/${cid}/quizzes/${qid}/preview`}>Preview</Link> : <Link className="rounded bg-red-600 px-4 py-2 text-white" href={`/courses/${cid}/quizzes/${qid}/take`}>Take Quiz / View Last Result</Link>}</div>
       <div className="my-5 flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-semibold">{quiz.title}</h1>{faculty && <Link className="rounded border px-4 py-2" href={`/courses/${cid}/quizzes/${qid}/edit`}>Edit</Link>}</div>
       <p className="mb-4 text-sm text-neutral-600">{quiz.published ? "✅ Published" : "🚫 Unpublished"}</p>
       <div className="mb-6 break-words [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6" dangerouslySetInnerHTML={{ __html: safeRichText(quiz.description) }} />

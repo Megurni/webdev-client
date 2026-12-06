@@ -258,7 +258,7 @@ export default function AssignmentEditor() {
       initial={initial}
       cid={cid}
       aid={aid}
-      canEdit={!currentUser || ["FACULTY", "ADMIN"].includes(currentUser.role)}
+      canEdit={!!currentUser && ["FACULTY", "ADMIN"].includes(currentUser.role)}
     />
   );
 }

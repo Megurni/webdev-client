@@ -17,7 +17,7 @@ export default function Dashboard() {
   const [course, setCourse] = useState<Course>({ ...emptyCourse });
   const [showAllCourses, setShowAllCourses] = useState(false);
   const canEdit =
-    !currentUser || ["FACULTY", "ADMIN"].includes(currentUser.role);
+    !!currentUser && ["FACULTY", "ADMIN"].includes(currentUser.role);
   const [error, setError] = useState("");
   useEffect(() => {
     const load = async () => {
@@ -47,14 +47,14 @@ export default function Dashboard() {
       {error && <p className="bg-red-100 p-2 text-red-800">{error}</p>}
       <div className="flex items-center justify-between">
         <h1 id="wd-dashboard-title">Dashboard</h1>
-        <button
+        {currentUser?.role === "STUDENT" && <button
           id="wd-enrollments-toggle"
           aria-pressed={showAllCourses}
           onClick={() => setShowAllCourses(!showAllCourses)}
           className="rounded bg-blue-600 px-3 py-2 text-white"
         >
           {showAllCourses ? "My Courses" : "Enrollments"}
-        </button>
+        </button>}
       </div>
       <hr />
       {canEdit && (

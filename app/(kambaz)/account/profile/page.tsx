@@ -35,6 +35,7 @@ export default function Profile() {
           {label}
           <input
             id={id}
+            disabled={key === "username"}
             type={type}
             value={key === "dob" ? (profile.dob || "").slice(0, 10) : profile[key] || ""}
             onChange={(e) => setProfile({ ...profile, [key]: e.target.value })}
@@ -47,6 +48,7 @@ export default function Profile() {
         <select
           id="wd-role"
           className="block w-full rounded border px-3 py-2"
+          disabled={currentUser.role !== "ADMIN"}
           value={profile.role}
           onChange={(e) => setProfile({ ...profile, role: e.target.value })}
         >

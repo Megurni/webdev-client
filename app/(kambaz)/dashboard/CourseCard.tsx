@@ -33,7 +33,7 @@ export default function CourseCard({
         className="wd-dashboard-course-link block text-neutral-900 no-underline"
       >
         <Image
-          src={course.image}
+          src={course.image || "/images/reactjs.jpg"}
           width={300}
           height={160}
           alt={course.name}
@@ -80,7 +80,7 @@ export default function CourseCard({
               </button>
             </>
           )}
-          {currentUser && (
+          {currentUser?.role === "STUDENT" && (
             <button
               onClick={async (event) => {
                 event.preventDefault();
