@@ -21,6 +21,7 @@ export default function QuizRunner({ preview = false }: { preview?: boolean }) {
   const camera = useRef<MediaStream | null>(null);
   const video = useRef<HTMLVideoElement | null>(null);
   const active = state?.active;
+  const expired = !!active && now >= active.deadline;
   useEffect(() => {
     if (loading || !currentUser || (preview && !faculty)) return;
     let alive = true;
@@ -35,11 +36,11 @@ export default function QuizRunner({ preview = false }: { preview?: boolean }) {
     return () => clearInterval(interval);
   }, [active?._id]);
   useEffect(() => {
-    if (preview || !active || now < active.deadline || busy) return;
+    if (preview || !expired || busy) return;
     let alive = true;
     client.submitAttempt(cid, qid).then(s => { if (alive) setState(s); }).catch(e => { if (alive) setError(client.errorMessage(e)); });
     return () => { alive = false; };
-  }, [now, active, busy, cid, qid, preview]);
+  }, [expired, busy, cid, qid, preview]);
   useEffect(() => () => camera.current?.getTracks().forEach(track => track.stop()), []);
   useEffect(() => {
     if (video.current && cameraReady) video.current.srcObject = camera.current;

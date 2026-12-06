@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useAccountContext } from "../../../../../account/AccountContext";
 import * as client from "../../client";
 import RichText from "../../RichText";
+import { dateInput } from "../../format";
 const field = "mt-1 block w-full rounded border border-neutral-300 px-3 py-2";
 export default function QuizEditor() {
   const { cid, qid } = useParams<{ cid: string; qid: string }>();
@@ -58,7 +59,7 @@ export default function QuizEditor() {
         <div className="grid gap-4 sm:grid-cols-2">{([
           ["dueDate", "Due"], ["availableDate", "Available"], ["untilDate", "Until"],
           ...(quiz.showCorrectAnswers ? [["correctAnswersAt", "Show Correct Answers After"]] : []),
-        ] as [keyof client.Quiz, string][]).map(([key, label]) => <label key={key}>{label}<input className={field} type="datetime-local" value={String(quiz[key])} onChange={e => set(key, e.target.value)} /></label>)}</div>
+        ] as [keyof client.Quiz, string][]).map(([key, label]) => <label key={key}>{label}<input className={field} type="datetime-local" value={dateInput(String(quiz[key]))} onChange={e => set(key, e.target.value ? new Date(e.target.value).toISOString() : "")} /></label>)}</div>
         <div className="flex flex-wrap justify-end gap-3 border-t pt-4"><Link className="rounded border px-4 py-2" href={`/courses/${cid}/quizzes`}>Cancel</Link><button type="submit" className="rounded border px-4 py-2">{saving ? "Saving…" : "Save"}</button><button type="button" onClick={e => { if (e.currentTarget.form?.reportValidity()) void save(true); }} className="rounded bg-red-600 px-4 py-2 text-white">Save and Publish</button></div>
       </fieldset>
     </form>}

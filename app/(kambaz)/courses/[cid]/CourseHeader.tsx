@@ -11,5 +11,5 @@ const sections: Record<string, string> = {
 export default function CourseHeader({ name, cid }: { name: string; cid: string }) {
   const pathname = usePathname();
   const section = pathname.split(`/courses/${cid}/`)[1]?.split("/")[0] ?? "home";
-  return <h2 id="wd-course-heading">{name} ({cid}) &gt; {sections[section] ?? "Home"}</h2>;
+  return <h2 id="wd-course-heading">{name} &gt; {sections[section] ?? "Home"}</h2>;
 }

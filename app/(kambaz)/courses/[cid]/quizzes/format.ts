@@ -12,3 +12,10 @@ export function availability(quiz: { availableDate: string; untilDate: string },
 export function safeRichText(value: string) {
   return value.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/&lt;(\/?)(b|strong|i|em|u|p|div|br|ul|ol|li)\s*\/?&gt;/gi, "<$1$2>");
 }
+
+export function dateInput(value: string) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
