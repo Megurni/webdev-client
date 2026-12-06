@@ -19,20 +19,26 @@ export default function Dashboard() {
   const canEdit =
     !!currentUser && ["FACULTY", "ADMIN"].includes(currentUser.role);
   const [error, setError] = useState("");
+  const [coursesLoading, setCoursesLoading] = useState(true);
   useEffect(() => {
     const load = async () => {
       try {
-        setCourses(currentUser && !showAllCourses ? await client.findMyCourses() : await client.fetchAllCourses());
-        setEnrollments(currentUser ? await enrollmentsClient.findMyEnrollments() : []);
+        const [rows, roster] = await Promise.all([
+          currentUser && !showAllCourses ? client.findMyCourses() : client.fetchAllCourses(),
+          currentUser ? enrollmentsClient.findMyEnrollments() : Promise.resolve([]),
+        ]);
+        setEnrollments(roster);
+        setCourses(rows);
       } catch { setError("Unable to load courses"); }
+      finally { setCoursesLoading(false); }
     };
     void load();
   }, [currentUser, showAllCourses, setCourses, setEnrollments]);
   const onAddCourse = async () => {
     try {
       const created = await client.createCourse(course);
-      addCourse(created);
       setEnrollments(await enrollmentsClient.findMyEnrollments());
+      addCourse(created);
     } catch { setError("Sign in to create a course"); }
   };
   const onUpdateCourse = async () => updateCourse(await client.updateCourse(course));
@@ -128,7 +134,8 @@ export default function Dashboard() {
         id="wd-dashboard-courses"
         className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
       >
-        {visibleCourses.map((c) => (
+        {coursesLoading && <p role="status">Loading courses…</p>}
+        {!coursesLoading && visibleCourses.map((c) => (
           <CourseCard
             key={c._id}
             course={c}
