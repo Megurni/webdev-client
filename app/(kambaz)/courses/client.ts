@@ -1,6 +1,6 @@
 import axios from "axios";
 const axiosWithCredentials = axios.create({ withCredentials: true });
-const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
+const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER || "http://localhost:4000";
 const MODULES_API = `${HTTP_SERVER}/api/modules`;
 const COURSES_API = `${HTTP_SERVER}/api/courses`;
 const USERS_API = `${HTTP_SERVER}/api/users`;
@@ -64,5 +64,7 @@ export const deleteAssignment = async (assignmentId: string) => {
   return data;
 };
 
-export const findUsersForCourse = async (courseId: string) =>
-  (await axios.get(`${COURSES_API}/${encodeURIComponent(courseId)}/users`)).data;
+export const findCourseById = async (courseId: string) => (await axios.get(`${COURSES_API}/${encodeURIComponent(courseId)}`)).data;
+export const findUsersForCourse = async (courseId: string) => (await axios.get(`${COURSES_API}/${encodeURIComponent(courseId)}/users`)).data;
+export const enrollIntoCourse = async (userId: string, courseId: string) => (await axiosWithCredentials.post(`${USERS_API}/${userId}/courses/${courseId}`)).data;
+export const unenrollFromCourse = async (userId: string, courseId: string) => (await axiosWithCredentials.delete(`${USERS_API}/${userId}/courses/${courseId}`)).data;

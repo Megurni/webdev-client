@@ -4,10 +4,11 @@ import * as client from "../client";
 import { useRouter } from "next/navigation";
 import { useAccountContext, type User } from "../AccountContext";
 export default function Profile() {
-  const { currentUser, setCurrentUser } = useAccountContext();
+  const { currentUser, loading, setCurrentUser } = useAccountContext();
   const [profile, setProfile] = useState<User | null>(null);
   const router = useRouter();
   useEffect(() => {
+    if (loading) return;
     if (!currentUser) {
       router.push("/account/signin");
       return;
@@ -15,7 +16,7 @@ export default function Profile() {
     // Chapter 4.10.5.5 explicitly copies the signed-in user to an editable draft in this effect.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setProfile({ ...currentUser });
-  }, [currentUser, router]);
+  }, [currentUser, loading, router]);
   if (!currentUser || !profile) return null;
   return (
     <div id="wd-profile-screen" className="max-w-sm">
@@ -35,7 +36,7 @@ export default function Profile() {
           <input
             id={id}
             type={type}
-            value={profile[key]}
+            value={key === "dob" ? (profile.dob || "").slice(0, 10) : profile[key] || ""}
             onChange={(e) => setProfile({ ...profile, [key]: e.target.value })}
             className="block w-full rounded border px-3 py-2"
           />
@@ -49,7 +50,7 @@ export default function Profile() {
           value={profile.role}
           onChange={(e) => setProfile({ ...profile, role: e.target.value })}
         >
-          {["USER", "ADMIN", "FACULTY", "STUDENT"].map((r) => (
+          {["USER", "ADMIN", "FACULTY", "STUDENT", "TA"].map((r) => (
             <option key={r} value={r}>
               {r[0] + r.slice(1).toLowerCase()}
             </option>

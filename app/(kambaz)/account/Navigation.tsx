@@ -20,7 +20,7 @@ export default function AccountNavigation() {
         <Link
           key={href}
           href={href}
-          className={`wd-list-group-item block border-l-[3px] px-3 py-2 no-underline ${pathname === href ? "border-l-black text-black" : "border-l-transparent text-red-700"}`}
+          className={`wd-list-group-item block border-l-[3px] px-3 py-2 no-underline ${pathname === href ? "border-l-black font-semibold text-black" : "border-l-transparent text-red-700"}`}
         >
           {label}
         </Link>

@@ -36,10 +36,9 @@ export const signout = async () => {
   return response.data;
 };
 
-export const findAllUsers = async (filters: {role?: string; name?: string} = {}) =>
-  (await axiosWithCredentials.get(USERS_API, {params: filters})).data;
-export const findUsersByRole = (role: string) => findAllUsers({role});
-export const findUsersByPartialName = (name: string) => findAllUsers({name});
+export const findAllUsers = async () => (await axiosWithCredentials.get(USERS_API)).data;
+export const findUsersByRole = async (role: string) => (await axiosWithCredentials.get(USERS_API, { params: { role } })).data;
+export const findUsersByPartialName = async (name: string) => (await axiosWithCredentials.get(USERS_API, { params: { name } })).data;
 export const findUserById = async (id: string) => (await axiosWithCredentials.get(`${USERS_API}/${encodeURIComponent(id)}`)).data;
 export const createUser = async (user: Record<string, unknown>) => (await axiosWithCredentials.post(USERS_API, user)).data;
 export const deleteUser = async (id: string) => (await axiosWithCredentials.delete(`${USERS_API}/${encodeURIComponent(id)}`)).data;

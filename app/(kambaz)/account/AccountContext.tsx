@@ -19,6 +19,7 @@ export const emptyUser: User = {
 };
 type AccountContextValue = {
   currentUser: User | null;
+  loading: boolean;
   setCurrentUser: (user: User | null) => void;
   users: User[];
   addUser: (user: User) => void;
@@ -26,16 +27,17 @@ type AccountContextValue = {
 const AccountContext = createContext<AccountContextValue | null>(null);
 export function AccountProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     let active = true;
-    client.profile().then(user => {if (active) setCurrentUser(user);}).catch(() => {});
-    return () => {active = false;};
+    client.profile().then(user => { if (active) setCurrentUser(user); }).catch(() => {}).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
   const [users, setUsers] = useState<User[]>(usersJson);
   const addUser = (user: User) => setUsers((rows) => [...rows, user]);
   return (
     <AccountContext.Provider
-      value={{ currentUser, setCurrentUser, users, addUser }}
+      value={{ currentUser, loading, setCurrentUser, users, addUser }}
     >
       {children}
     </AccountContext.Provider>
