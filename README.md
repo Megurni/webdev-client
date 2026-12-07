@@ -1,8 +1,8 @@
 # Kambaz Quizzes
 
-[Live Project](https://webdev-client-git-project-quizzes-linhaojin337845818-5635.vercel.app) · [Live API](https://kambaz-quizzes-project-nq7z.onrender.com) · [User Guide](https://webdev-client-git-project-quizzes-linhaojin337845818-5635.vercel.app/project-guide)
+[Live Project](https://webdev-client-git-project-quizzes-linhaojin337845818-5635.vercel.app) · [Live API](https://kambaz-quizzes-project-nq7z.onrender.com)
 
-This branch implements the Quizzes final project on the course full stack. See [Project setup, design and verification](PROJECT.md) and the live `/project-guide` page for faculty/student instructions. The original homework instructions below remain as background.
+This branch implements the Quizzes final project on the course full stack. See [Project setup and verification](PROJECT.md). The original homework instructions below remain as background.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
