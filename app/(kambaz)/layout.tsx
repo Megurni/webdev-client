@@ -3,12 +3,14 @@ import "./kambaz.css";
 import { AccountProvider } from "./account/AccountContext";
 import Session from "./account/Session";
 import KambazNavigation from "./Navigation";
+import RecordingCursor from "./RecordingCursor";
 
 export default function KambazLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
     <AccountProvider>
+      <RecordingCursor />
       <Session>
       <div id="wd-kambaz" className="font-sans">
         <Suspense fallback={null}>
