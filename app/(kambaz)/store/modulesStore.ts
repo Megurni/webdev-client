@@ -1,7 +1,10 @@
 "use client";
 import { create } from "zustand";
 import type modulesJson from "../database/modules.json";
-export type CourseModule = (typeof modulesJson)[number] & { editing?: boolean };
+export type CourseModule = Omit<(typeof modulesJson)[number], "lessons"> & {
+  lessons?: { name: string; items?: string[] }[];
+  editing?: boolean;
+};
 type ModulesStore = {
   modules: CourseModule[];
   setModules: (modules: CourseModule[]) => void;

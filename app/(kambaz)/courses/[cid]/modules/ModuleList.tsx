@@ -66,9 +66,9 @@ export default function ModuleList({ cid }: { cid: string }) {
               }
             >
               {!collapsed &&
-                module.lessons.map((lesson, index) => (
+                (module.lessons ?? []).map((lesson, index) => (
                   <Lesson key={index} title={lesson.name}>
-                    {lesson.items.map((item, i) => (
+                    {(lesson.items ?? []).map((item, i) => (
                       <li key={i} className="wd-content-item">
                         {item}
                       </li>
